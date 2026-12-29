@@ -22,11 +22,15 @@ for md in root.rglob('*.md'):
     assert s.count('```') % 2 == 0, md
     for link in re.findall(r'\]\(([^)]+)\)|<img src="([^"]+)"', s):
         target = ''.join(link)
-        if target.startswith(('https:', 'http:', '#')):
+        if target.startswith(('https:', 'http:')):
             continue
-        p = (md.parent / target).resolve()
+        path, _, anchor = target.partition('#')
+        p = (md.parent / path).resolve() if path else md
         assert p.is_relative_to(root), target
         assert p.exists(), (md, target)
+        if anchor:
+            headings = re.findall(r'^#+ (.+)$', p.read_text(), re.M)
+            assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings}, target
         links += 1
     for code in re.findall(r"<<'PY'\n(.*?)^PY$", s, re.M | re.S):
         ast.parse(code)

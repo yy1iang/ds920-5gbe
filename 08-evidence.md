@@ -4,7 +4,7 @@
 
 ## 公开版包含哪些资料
 
-- [五张硬件实拍和写入速度曲线](images/)，照片已移除 EXIF。商品截图、私人诊断记录和驱动二进制未收录。驱动来源与校验方法见[驱动章节](02-link.md)。
+- [12 张硬件实拍和写入速度曲线](images/)，照片已移除 EXIF。商品截图、私人诊断记录和驱动二进制未收录。驱动来源与校验方法见[驱动章节](02-link.md)。
 - [插槽映射](data/slot-map.txt)、[PCIe 速率](data/links.txt)、[新网口状态](data/eth2.txt)和[原装网卡](data/onboard.txt)。
 - [阵列读取](data/results.json)、[32 GiB 写入](data/write32.json)、[写入汇总](data/write32-summary.json)和[模拟照片](data/photos.csv)。
 - [TCP](data/tcp.csv)、[大文件](data/wgbs.csv)、[素材目录](data/footage.json)、[NFS 参数](data/nfs.csv)和[拷贝对比](data/copy.csv)。保留实测速率，去掉了内部记录编号和个人路径。

@@ -4,6 +4,12 @@
 
 The DS920+ negotiated **2.5 Gbit/s full duplex** with a Realtek RTL8126A in M.2 slot 1. Both the driver and the dedicated IPv4 address survived a full shutdown and power-up. The original Gigabit Ethernet port remained available for management.
 
+| Finished rear panel | Both links connected |
+|---|---|
+| [<img src="images/rear-finished.png" width="350" alt="The new metal RJ45 jack sits just left of the blue USB port. Both built-in LAN ports remain on the left.">](images/rear-finished.png) | [<img src="images/rear-connected.png" width="350" alt="Black cable in LAN 2 for management and blue cable in the new port for data">](images/rear-connected.png) |
+
+The **blue cable** connects the new port (`eth2`) to the 2.5GbE switch. The **black cable** keeps management on LAN 2 (`eth1`). [See how the jack fits and the cables run inside](#rear-panel-and-internal-wiring).
+
 The practical goal was to move camera footage to a Dell Precision T5810 at more than 200 MB/s. Transferring 123 files totaling 30.98 GB took **113.45 seconds at 273.05 MB/s** with `nas-copy`, including the destination ZFS sync. A standard `cp` over NFS took 164.52 seconds at 188.30 MB/s for the same directory.
 
 **What the 5GbE label means.** The controller supports 5GbE. Every multi-gigabit test used a 2.5GbE switch port. Negotiation with a 5GBASE-T peer remains untested. The NAS provides PCIe 2.0 ×1, whose 500 MB/s per-direction ceiling after encoding falls below the 625 MB/s required for full 5GbE line rate.
@@ -48,7 +54,8 @@ DS920+ | Intel Celeron J4125 | 4 GB RAM | DSM 7.4.1-90080 Update 2
    ├─ Slot 2   00:14.0 ── Bus 04, empty
    └─ Slot 1   00:14.1 ── PCIe Gen2 ×1 ── 05:00.0 RTL8126A
                                           eth2 192.0.2.5
-                                              │ Ribbon cable and RJ45 breakout
+                                              │ Ribbon cable → RJ45 breakout
+                                              │ Panel extension → rear jack
                                               │ 2.5GBASE-T
                                         Multi-gigabit switch
                                               │ 10GbE DAC
@@ -143,7 +150,29 @@ M.2 specifies a form factor, keying controls the mechanical fit, PCIe carries da
 | RTL8125BG breakout with B+M keying | CNY 65 alternative for the original 2.5GbE goal |
 | RTL8126 breakout, single-port B+M version | Selected after locating a candidate DSM driver. Listed at CNY 95 |
 
-With the NAS shut down and unplugged, the NIC went into slot 1 on the original daughterboard. The ribbon cable connected the card to its RJ45 breakout. Check cable orientation, insertion depth, both latches, insulation, the M.2 retaining clip, USB clearance and airflow. The records establish the electrical path. They do not establish the final cutout dimensions, fastening method or whether the panel extension remained in the final connection.
+### Rear panel and internal wiring
+
+**1. Choose the position.** Viewed from the back, the two factory LAN ports sit on the left. The new jack fits in the blank strip immediately **left of the blue USB port**, below the fans. The photo shows the stock panel. Select any photo to see it at full resolution.
+
+[<img src="images/rear-before.png" width="560" alt="Stock DS920+ rear panel with two LAN ports on the left and a blue USB port on the right">](images/rear-before.png)
+
+**2. Check both faces before cutting.** Shut down the NAS, unplug it and remove the rear panel. Hold the panel jack against the inside to check clearance around the molded ribs, mounting ears and USB connector. Mark the opening and both screw centers using the actual jack. The photos have no scale for the cutout or hole spacing.
+
+| Inside face · reinforcement ribs | Outside face · first cuts |
+|---|---|
+| [<img src="images/rear-ribs.png" width="350" alt="Ribs on the inside of the detached ABS panel near the USB opening">](images/rear-ribs.png) | [<img src="images/rear-cutout.png" width="350" alt="Four cuts outline the jack opening beside the USB cutout, with the center still in place">](images/rear-cutout.png) |
+
+**3. Fit the jack.** Cut inside the outline on the detached panel, then file the edges a little at a time. Test the fit with an Ethernet plug and check that the latch releases. The close-up shows a screw on each side of the jack. Clear away the plastic shavings before reassembly.
+
+| Panel jack and mounting screws | M.2 card and internal cabling |
+|---|---|
+| [<img src="images/rear-jack.png" width="350" alt="Panel jack secured by two screws next to the USB cutout">](images/rear-jack.png) | [<img src="images/internal-routing.png" width="350" alt="RTL8126 in SLOT1 on the right, empty SLOT2 on the left, white ribbon to the breakout and black Ethernet extension">](images/internal-routing.png) |
+
+**4. Follow the cable path.** In the right-hand photo, the green RTL8126 sits in **SLOT1** on the original blue daughterboard. **SLOT2** remains empty. The white ribbon runs to a separate green RJ45 board. The black Ethernet extension plugs into that board and loops toward the rear panel. The small socket at the upper left is USB.
+
+Check the M.2 retainer, ribbon orientation and both connector latches. Keep the breakout insulated from the metal frame. Leave slack at the bends and keep the cables clear of the fans and case edges. Reconnect the built-in management port before checking `eth2`.
+
+[Finished panel and connected cables](images/rear-connected.png) · [Driver and link checks](#2-driver-and-link-diagnosis)
 
 ### All 19 PCI functions
 
@@ -838,7 +867,7 @@ The NIC supports 8 GT/s ×1. The host root port tops out at 5 GT/s ×1. Both neg
 
 ## 8. Evidence and version history
 
-The repository includes five hardware photos, a write-speed chart, selected measurements and sanitized scripts. The [manifest](SHA256SUMS) covers these public files. Section 2 links to the upstream driver package and provides checksums. The package and private diagnostic logs are excluded.
+The repository includes twelve hardware photos, a write-speed chart, selected measurements and sanitized scripts. The [manifest](SHA256SUMS) covers these public files. Section 2 links to the upstream driver package and provides checksums. The package and private diagnostic logs are excluded.
 
 The **273.05 MB/s** result was measured with the 18 December version of `nas-copy`. The [source](scripts/nas-copy.py) and [tests](scripts/test_nas_copy.py) here come from 23 December. The executable name selects the interface. The inspection script and sanitized templates have only been checked offline.
 
