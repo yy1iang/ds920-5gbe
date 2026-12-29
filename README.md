@@ -558,7 +558,7 @@ Different files and queue depths limit the comparison. Finder and standard file 
 
 ### Sustained write test with a 32 GiB file
 
-![Application and RAID write throughput over time](images/write32.png)
+![32 GiB sequential write on the DS920+. Application writes reached 631.2 MB/s in the first second and RAID writes peaked at 502.5 MB/s.](images/write32-en.svg)
 
 [Per-second samples and fio arguments](data/write32.json) · [Window calculations](data/write32-summary.json)
 
