@@ -1,0 +1,17 @@
+05:00.0 Class 0200: Device 10ec:8126 (rev 01)
+		LnkCap:	Port #0, Speed 8GT/s, Width x1, ASPM L0s L1, Exit Latency L0s unlimited, L1 <64us
+		LnkSta:	Speed 5GT/s (downgraded), Width x1 (ok)
+	Kernel driver in use: r8126
+00:14.1 Class 0604: Device 8086:31d7 (rev f6)
+		LnkCap:	Port #2, Speed 5GT/s, Width x1, ASPM not supported
+		LnkSta:	Speed 5GT/s (ok), Width x1 (ok)
+	Kernel driver in use: pcieport
+00:13.0 		LnkSta:	Speed 5GT/s (ok), Width x2 (ok)
+00:13.2 		LnkSta:	Speed 2.5GT/s (downgraded), Width x1 (ok)
+00:13.3 		LnkSta:	Speed 2.5GT/s (downgraded), Width x1 (ok)
+00:14.0 		LnkSta:	Speed 2.5GT/s (downgraded), Width x0 (downgraded)
+00:14.1 		LnkSta:	Speed 5GT/s (ok), Width x1 (ok)
+01:00.0 		LnkSta:	Speed 5GT/s (ok), Width x2 (ok)
+02:00.0 		LnkSta:	Speed 2.5GT/s (ok), Width x1 (ok)
+03:00.0 		LnkSta:	Speed 2.5GT/s (ok), Width x1 (ok)
+05:00.0 		LnkSta:	Speed 5GT/s (downgraded), Width x1 (ok)

@@ -1,0 +1,4 @@
+{"direction": "NAS_to_T5810", "streams": 1, "receiver_MBps": 293.79472915604805, "receiver_Gbps": 2.3503578332483843, "retransmits": 5}
+{"direction": "T5810_to_NAS", "streams": 1, "receiver_MBps": 294.12175231321373, "receiver_Gbps": 2.35297401850571, "retransmits": 400}
+{"direction": "NAS_to_T5810", "streams": 4, "receiver_MBps": 294.209776407565, "receiver_Gbps": 2.35367821126052, "retransmits": 6}
+{"direction": "T5810_to_NAS", "streams": 4, "receiver_MBps": 294.2165998689075, "receiver_Gbps": 2.35373279895126, "retransmits": 4147}

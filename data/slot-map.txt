@@ -1,0 +1,4 @@
+/proc/device-tree/nvme_slot@1/pcie_root -> 00:14.1 -> 0000:05:00.0
+/proc/device-tree/nvme_slot@2/pcie_root -> 00:14.0 -> 空闲
+usb_slot@1 (1-1 / 2-1) 空闲
+usb_slot@2 (1-2 / 2-2) 已连接 1-2 USB UPS

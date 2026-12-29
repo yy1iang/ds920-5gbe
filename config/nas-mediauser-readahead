@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+target=/media-nas-01
+/usr/bin/udevadm settle --timeout=5 || true
+[ "$(findmnt -rn -M "$target" -t nfs -o SOURCE)" = '192.0.2.5:/volume1/homes/mediauser' ]
+dev=$(findmnt -rn -M "$target" -t nfs -o MAJ:MIN)
+case "$dev" in 0:[0-9]*) ;; *) exit 1 ;; esac
+file=/sys/class/bdi/$dev/read_ahead_kb
+printf '4096\n' > "$file"
+[ "$(cat "$file")" = 4096 ]

@@ -1,0 +1,9 @@
+[Unit]
+Description=Set 4 MiB sequential read-ahead for Synology home
+After=media\x2dnas\x2d01.mount
+BindsTo=media\x2dnas\x2d01.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/nas-mediauser-readahead
+RemainAfterExit=yes

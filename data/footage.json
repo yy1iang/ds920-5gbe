@@ -1,0 +1,86 @@
+{
+  "cp_nfs": {
+    "result": {
+      "bytes": 30978696215,
+      "seconds_cp": 163.98124057400855,
+      "seconds_flush": 0.537109891010914,
+      "seconds_all": 164.51835046501947,
+      "MBps_cp": 188.91609861323494,
+      "MBps_all": 188.29933638063562,
+      "Gbps_all": 1.506394691045085,
+      "NFS_read_bytes": 30978696215,
+      "NFS_reads": 236417,
+      "NFS_extra_transmissions": 0,
+      "min10": 152.78156395552492,
+      "max10": 218.89350360331957
+    }
+  },
+  "null_nfs": {
+    "result": {
+      "retries": 0,
+      "recovery_s": 0,
+      "total": 30978696215,
+      "seconds": 143.72732994600665,
+      "MBps": 215.53796502472855,
+      "Gbps": 1.7243037201978282,
+      "server_MBps": 215.53796502472855,
+      "NFS_app_read": 30978696215,
+      "NFS_server_read": 30978696215,
+      "reads": 236417,
+      "extra_tx": 0,
+      "server_writes_bytes": 0,
+      "min10": 143.37308494147254,
+      "max10": 253.0858392812514,
+      "vs_copy_pct": 14.465599915355899,
+      "end": "2026-12-18 11:11:25"
+    }
+  },
+  "null_local": {
+    "result": {
+      "total": 30978696215,
+      "seconds": 98.00831816199934,
+      "MBps": 316.0823162355962,
+      "Gbps": 2.5286585298847695,
+      "md2_MBps": 316.4940022001824,
+      "physical_bytes": 31028453376,
+      "min10": 289.29637365084136,
+      "max10": 360.6085135076056,
+      "cpu_s": 20.343535226,
+      "vs_nfs_pct": 46.648093387785416,
+      "end": "2026-12-18 11:20:40"
+    }
+  },
+  "nas_copy": {
+    "result": {
+      "count": 123,
+      "bytes": 30978696215,
+      "seconds": 113.45396299599088,
+      "sync_s": 0.7067437960067764,
+      "MBps": 273.0508075429211,
+      "test": false
+    }
+  },
+  "cp_smb": {
+    "result": {
+      "event": "result",
+      "bytes": 30978688937,
+      "count": 117,
+      "copy_s": 190.09505428900593,
+      "flush_s": 0.7155351779947523,
+      "seconds": 190.81058946700068,
+      "MBps": 162.3530906934153,
+      "cp_MBps": 162.9642025820534,
+      "net": {
+        "rx_bytes": 32545143640,
+        "rx_errors": 0,
+        "rx_dropped": 6,
+        "rx_missed_errors": 4302
+      },
+      "stats": [
+        "Bytes read: 30978688937  Bytes written: 0",
+        "Reads: 7444 total 0 failed"
+      ],
+      "read_ahead": 0
+    }
+  }
+}

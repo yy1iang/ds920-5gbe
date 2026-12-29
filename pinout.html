@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS920+ · 标准 PCIe ×1 和原装子板的触点对照</title>
+<style>
+:root{--font-size-base:15px;--background:white;--border:#aebec8;--foreground:#142f41;--orange:#c95718;--blue:#0065b7;--muted-foreground:#516874;--muted:#a8bbc8}
+body{max-width:920px;padding:22px;margin:auto;font:16px/1.6 system-ui,sans-serif;background:#f4f7f8;color:#142f41}
+.pin-panel{background:white;border:1px solid #d0dce1;border-radius:10px;padding:14px}
+h3{margin:0 0 10px}.text-small{font-size:14px;color:#425964;margin:.5em 0}
+header{border-left:4px solid #c95718;padding:10px 16px;background:#fff}
+@media(max-width:720px){#pcie-pinout-dec11 .pin-pair{grid-template-columns:1fr!important}body{padding:12px}}
+</style><body>
+<header><b>12 月 11 日通断记录 · 仅作对照</b><br>供电和地的判断基于 U1 引脚，未测主板电压。此图无法指导主板直插或改线。</header>
+<div id="pcie-pinout-dec11">
+  <style>
+    #pcie-pinout-dec11 { color:var(--foreground); }
+    #pcie-pinout-dec11 .pin-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(var(--font-size-base)*1.5); margin-top:calc(var(--font-size-base)*.5); }
+    #pcie-pinout-dec11 .pin-panel { min-width:0; }
+    #pcie-pinout-dec11 svg { display:block; width:100%; }
+    #pcie-pinout-dec11 .section-gap { margin-top:calc(var(--font-size-base)*1.5); }
+    #pcie-pinout-dec11 .pin-legend { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)); margin-top:calc(var(--font-size-base)*.5); }
+    #pcie-pinout-dec11 .pin-legend span { display:inline-flex; align-items:center; gap:calc(var(--font-size-base)*.35); }
+    #pcie-pinout-dec11 .swatch { width:12px; height:12px; display:inline-block; }
+    @media(max-width:560px) { #pcie-pinout-dec11 .pin-pair { gap:calc(var(--font-size-base)*.5); } }
+  </style>
+  <h2>标准 PCIe x1：两面展开，共 36 个触点</h2>
+  <div class="text-small">每面按 1 → 18 展开。照片中的上下排方向尚未标定。</div>
+  <div class="pin-legend text-small">
+    <span><i class="swatch" style="background:var(--orange)"></i>供电</span>
+    <span><i class="swatch" style="background:var(--blue)"></i>数据／时钟／控制</span>
+    <span><i class="swatch" style="background:var(--muted-foreground)"></i>地</span>
+  </div>
+  <div class="pin-pair">
+    <div class="pin-panel"><h3>A 面</h3><svg data-side="A" role="img" aria-label="标准PCIe x1的A面18个触点，缺口位于A11和A12之间"></svg></div>
+    <div class="pin-panel"><h3>B 面</h3><svg data-side="B" role="img" aria-label="标准PCIe x1的B面18个触点，缺口位于B11和B12之间"></svg></div>
+  </div>
+  <div class="text-small">窄屏显示信号缩写。GND＝地，REFCLK＝参考时钟，TX＝主板发送，RX＝主板接收，PERST＝复位，PRSNT＝在位检测。# 表示低电平有效。B12 的保留位置在较新规范中可作 CLKREQ#。</div>
+  <h2 class="section-gap">群晖子板：目前能确认的触点网络</h2>
+  <div class="text-small">F／R 是本图自定义编号，不能套用标准 A／B。只表示沿板边从长段外端到短段外端的位置。</div>
+  <div class="pin-pair">
+    <div class="pin-panel"><h3>F 面：有 M.2 插槽</h3><svg data-side="F" role="img" aria-label="群晖子板F面长段11个位置未知，短段整片连接到U1的GND脚"></svg></div>
+    <div class="pin-panel"><h3>R 面：背面</h3><svg data-side="R" role="img" aria-label="群晖子板R面长段11个位置未知，短段整片连接到U1的VDD脚，尚未测量实际电压"></svg></div>
+  </div>
+  <div class="text-small">群晖长段 1–11 均未测，可能存在合并焊盘。短段为一整片，12–18 表示同一铜面上的七个位置。</div>
+  <div class="text-small">VDD 是 U1 的标称 3.3V 供电网络。主板插槽电压未实测。</div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('pcie-pinout-dec11');
+  const A=[['PRSNT1# 在位检测','s'],['+12V','p'],['+12V','p'],['GND 地','g'],['TCK 调试时钟','s'],['TDI 调试输入','s'],['TDO 调试输出','s'],['TMS 调试控制','s'],['+3.3V','p'],['+3.3V','p'],['PERST# 复位','s'],['GND 地','g'],['REFCLK+ 时钟正','s'],['REFCLK− 时钟负','s'],['GND 地','g'],['RX+ 主板接收正','s'],['RX− 主板接收负','s'],['GND 地','g']];
+  const B=[['+12V','p'],['+12V','p'],['+12V','p'],['GND 地','g'],['SMCLK 管理时钟','s'],['SMDAT 管理数据','s'],['GND 地','g'],['+3.3V','p'],['TRST# 调试复位','s'],['+3.3Vaux 辅助电源','p'],['WAKE# 唤醒','s'],['保留／CLKREQ#','s'],['GND 地','g'],['TX+ 主板发送正','s'],['TX− 主板发送负','s'],['GND 地','g'],['PRSNT2# 在位检测','s'],['GND 地','g']];
+  const NS='http://www.w3.org/2000/svg';
+  function el(svg,tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+  function draw(svg){
+    const width=Math.round(svg.parentElement.getBoundingClientRect().width);
+    if(!width)return;
+    const font=parseFloat(getComputedStyle(root).getPropertyValue('--font-size-base'))||14;
+    const side=svg.dataset.side, custom=side==='F'||side==='R';
+    const step=Math.max(28,font*2.15), padH=step*.7, top=18, gap=step*1.25;
+    const yFor=i=>custom ? (i>=11 ? top+step*2.7+(i-11)*step : top) : top+i*step+(i>=11?gap:0);
+    const height=yFor(17)+step;
+    const data=side==='A'?A:B;
+    const compact=width<250;
+    const x=width-(compact?25:42),pw=compact?18:30;
+    svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('height',height);
+    const title=el(svg,'title',{},svg.getAttribute('aria-label'));
+    const color={p:'var(--orange)',g:'var(--muted-foreground)',s:'var(--blue)',u:'var(--muted)'};
+    // Two separate board sections expose the key between contact positions 11 and 12.
+    for(const [first,last] of (custom?[[11,17]]:[[0,10],[11,17]]))el(svg,'rect',{x:x-4,y:yFor(first)-5,width:pw+8,height:yFor(last)-yFor(first)+padH+10,fill:'var(--background)',stroke:'var(--border)','stroke-width':1});
+    const keyY=custom?top+step*1.9:yFor(10)+padH+gap*.5;
+    el(svg,'text',{x:4,y:keyY,fill:'var(--muted-foreground)','dominant-baseline':'middle',style:'font-size:var(--font-size-base)'},compact?'缺口 →':'11 / 12 之间的缺口 →');
+    if(custom){
+      el(svg,'text',{x:4,y:top+padH/2,fill:'var(--foreground)','dominant-baseline':'middle',style:'font-size:var(--font-size-base);font-family:ui-monospace,monospace'},`${side}01–${side}11`);
+      el(svg,'text',{x:4,y:top+step+padH/2,fill:'var(--muted-foreground)','dominant-baseline':'middle',style:'font-size:var(--font-size-base)'},'长段：全部未知');
+      const type=side==='F'?'g':'p';
+      el(svg,'rect',{x,y:yFor(11),width:pw,height:yFor(17)-yFor(11)+padH,fill:color[type]});
+    }
+    for(let i=custom?11:0;i<18;i++){
+      const n=i+1, known=custom&&i>=11;
+      let label=custom?(side==='F'?'GND（整片共网）':'VDD（整片共网）'):data[i][0];
+      if(compact)label=custom?(side==='F'?'GND':'VDD'):(side==='B'&&n===12?'保留*':data[i][0].split(' ')[0]);
+      const type=custom?(known?(side==='F'?'g':'p'):'u'):data[i][1];
+      const y=yFor(i);
+      if(!known)el(svg,'rect',{x,y,width:pw,height:padH,fill:color[type]});
+      el(svg,'text',{x:4,y:y+padH/2,fill:'var(--foreground)','dominant-baseline':'middle',style:'font-size:var(--font-size-base);font-family:ui-monospace,monospace'},`${side}${String(n).padStart(2,'0')}  ${label}`);
+      if(known)el(svg,'line',{x1:x-5,y1:y+padH/2,x2:x+2,y2:y+padH/2,stroke:'var(--foreground)','stroke-width':1});
+    }
+  }
+  const svgs=[...root.querySelectorAll('svg')];
+  const observer=new ResizeObserver(()=>svgs.forEach(draw));
+  observer.observe(root);svgs.forEach(draw);
+})();
+</script>
+</body></html>

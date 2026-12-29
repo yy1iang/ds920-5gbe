@@ -1,0 +1,22 @@
+{
+  "method": "Read-only SSH, lspci topology, Synology device-tree mappings",
+  "nvme_slots": [
+    {
+      "slot": 1,
+      "root_port": "0000:00:14.1",
+      "secondary_bus": "05",
+      "downstream_device_detected": false
+    },
+    {
+      "slot": 2,
+      "root_port": "0000:00:14.0",
+      "secondary_bus": "04",
+      "downstream_device_detected": false
+    }
+  ],
+  "nvme_controllers_detected": 0,
+  "lane_width_verified": false,
+  "link_speed_verified": false,
+  "limitation": "Unprivileged PCI configuration access stops before capability registers; sudo -n requires a password. This kernel exposes no current/max link speed/width sysfs attributes. Physical connector pinout and power remain unverified.",
+  "remote_changes": false
+}

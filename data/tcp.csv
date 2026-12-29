@@ -1,0 +1,8 @@
+date,tool,direction,streams,receiver_MBps,retransmits
+2026-12-18,iperf3,NAS_to_T5810,1,294.2079,0
+2026-12-18,iperf3,NAS_to_T5810,4,294.203,43
+2026-12-18,iperf3,NAS_to_T5810,8,294.2094,0
+2026-12-24,python,NAS_to_T5810,1,293.7947,5
+2026-12-24,python,T5810_to_NAS,1,294.1218,400
+2026-12-24,python,NAS_to_T5810,4,294.2098,6
+2026-12-24,python,T5810_to_NAS,4,294.2166,4147

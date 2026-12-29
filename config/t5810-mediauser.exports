@@ -1,0 +1,1 @@
+/volume1/homes/mediauser 192.0.2.222(rw,sync,secure,root_squash,no_all_squash,anonuid=1026,anongid=100,subtree_check,sec=sys)

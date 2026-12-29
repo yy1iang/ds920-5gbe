@@ -1,0 +1,12 @@
+[Unit]
+Description=Synology mediauser home over eth2
+Wants=nas-mediauser-readahead.service
+After=network-online.target
+
+[Mount]
+What=192.0.2.5:/volume1/homes/mediauser
+Where=/media-nas-01
+Type=nfs
+Options=rw,vers=3,proto=tcp,mountproto=tcp,hard,lock,nconnect=1,rsize=131072,wsize=131072,sec=sys,resvport,nosuid,nodev,noexec,_netdev,retry=0
+DirectoryMode=0700
+TimeoutSec=35

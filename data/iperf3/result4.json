@@ -1,0 +1,79 @@
+{
+  "streams": 4,
+  "rx": {
+    "start": 0,
+    "end": 20.077601,
+    "seconds": 20.077601,
+    "bytes": 5906890752,
+    "bits_per_second": 2353624121.527268,
+    "sender": false
+  },
+  "tx": {
+    "start": 0,
+    "end": 20.000634,
+    "seconds": 20.000634,
+    "bytes": 5885919232,
+    "bits_per_second": 2354293061.709944,
+    "retransmits": 43,
+    "sender": true
+  },
+  "rx_Mbps_by_sec": [
+    1177.54,
+    2354.06,
+    2353.07,
+    2353.96,
+    2354.15,
+    2352.95,
+    2354.1,
+    2351.96,
+    2356.11,
+    2351.99,
+    2354.0,
+    2355.22,
+    2351.93,
+    2353.94,
+    2353.0,
+    2354.06,
+    2354.1,
+    2354.06,
+    2354.0,
+    2353.04
+  ],
+  "cpu": {
+    "host_total": 11.56205250118687,
+    "host_user": 0.0861377005032638,
+    "host_system": 11.477848592059905,
+    "remote_total": 49.91468058526506,
+    "remote_user": 3.977906949083368,
+    "remote_system": 45.9367736361817
+  },
+  "delta": {
+    "eth1": {
+      "tx_bytes": 63334,
+      "rx_bytes": 43804,
+      "tx_errors": 0,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rx_dropped": 0,
+      "rx_missed_errors": 0
+    },
+    "eth2": {
+      "tx_bytes": 7082820405,
+      "rx_bytes": 62194604,
+      "tx_errors": 0,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rx_dropped": 0,
+      "rx_missed_errors": 0
+    },
+    "ens1f0": {
+      "tx_bytes": 93701161,
+      "rx_bytes": 7102513394,
+      "tx_errors": 0,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rx_dropped": 1,
+      "rx_missed_errors": 0
+    }
+  }
+}

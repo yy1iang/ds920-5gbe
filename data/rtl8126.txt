@@ -1,0 +1,5 @@
+chipset_name	RTL8126A
+autoneg	0x1
+speed	5000
+advertising	0x100000000803f
+autoneg_mode	0x1

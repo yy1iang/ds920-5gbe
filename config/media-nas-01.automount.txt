@@ -1,0 +1,9 @@
+[Unit]
+Description=Mount Synology home on first access
+
+[Automount]
+Where=/media-nas-01
+DirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

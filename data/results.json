@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-14",
+  "model": "DS920+",
+  "drive": "4 x ST4000VN008-2DR166",
+  "md2": "RAID5 64 KiB chunk, 192 KiB full data stripe, 4/4, idle",
+  "fio": "3.33",
+  "units": "Decimal MB/s. Physical disk counters cover all concurrent host activity.",
+  "reference": "https://www.seagate.com/files/www-content/product-content/ironwolf/en-us/docs/100807039k.pdf#page=11",
+  "ideal_sequential_MBps": 540,
+  "raw_method": "fio --readonly --allow_file_create=0, direct libaio, 1536 KiB, QD8. Positions are percentages of logical md2 address space. Only performance metrics saved.",
+  "raw_3GiB": [
+    {
+      "position": 2,
+      "offset": 239750086656,
+      "MBps": 537.95,
+      "ms": 5988,
+      "cpu": 8.99,
+      "read_MiB": {
+        "sata1": 768,
+        "sata2": 768,
+        "sata3": 768,
+        "sata4": 768,
+        "md2": 3072
+      }
+    },
+    {
+      "position": 50,
+      "offset": 5993772613632,
+      "MBps": 489.03,
+      "ms": 6587,
+      "cpu": 8.05,
+      "read_MiB": {
+        "sata1": 768,
+        "sata2": 768,
+        "sata3": 768,
+        "sata4": 768,
+        "md2": 3072
+      }
+    },
+    {
+      "position": 95,
+      "offset": 11388169224192,
+      "MBps": 190.44,
+      "ms": 16915,
+      "cpu": 2.47,
+      "read_MiB": {
+        "sata1": 772.3,
+        "sata2": 777.2,
+        "sata3": 773.4,
+        "sata4": 772.5,
+        "md2": 3092.3
+      }
+    }
+  ],
+  "raw_1_5GiB": [
+    {
+      "position": 80,
+      "offset": 9590038069248,
+      "MBps": 287.92,
+      "ms": 5594,
+      "cpu": 4.88,
+      "read_MiB": {
+        "sata1": 384.9,
+        "sata2": 384.9,
+        "sata3": 385,
+        "sata4": 384.9,
+        "md2": 1536
+      }
+    },
+    {
+      "position": 95,
+      "offset": 11388169224192,
+      "MBps": 276.74,
+      "ms": 5820,
+      "cpu": 4.81,
+      "read_MiB": {
+        "sata1": 384,
+        "sata2": 384,
+        "sata3": 384,
+        "sata4": 384,
+        "md2": 1536
+      }
+    },
+    {
+      "position": 97,
+      "offset": 11627920883712,
+      "MBps": 256.71,
+      "ms": 6274,
+      "cpu": 5.04,
+      "read_MiB": {
+        "sata1": 384,
+        "sata2": 384,
+        "sata3": 384,
+        "sata4": 384,
+        "md2": 1536
+      }
+    }
+  ],
+  "file_method": "Independent 6 GiB temporary files in /volume1/@tmp on Btrfs, 1536 KiB blocks, no preallocation, refill_buffers, end_fsync. CRC32C verified on each read. Direct uses libaio, buffered uses psync with file-only FADV_DONTNEED before read. No global cache drops. Different files and queue depths, not a controlled comparison of caching alone.",
+  "file_direct": [
+    {
+      "op": "write",
+      "qd": 8,
+      "MBps": 68.19,
+      "ms": 94483,
+      "wall_s": 94.808,
+      "cpu": 12.14,
+      "disk_read_MiB": 400.9,
+      "disk_write_MiB": 8423,
+      "file_MiB": 6144,
+      "depth_pct": {
+        "1": 0.1,
+        "2": 0.1,
+        "4": 0.1,
+        "8": 99.829102,
+        "16": 0,
+        "32": 0,
+        ">=64": 0
+      },
+      "errors": 0
+    },
+    {
+      "op": "read",
+      "qd": 8,
+      "MBps": 286.82,
+      "ms": 22462,
+      "wall_s": 22.752,
+      "cpu": 14.82,
+      "disk_read_MiB": 6144.1,
+      "disk_write_MiB": 2.1,
+      "file_MiB": 6144,
+      "depth_pct": {
+        "1": 0.1,
+        "2": 0.1,
+        "4": 0.1,
+        "8": 99.829102,
+        "16": 0,
+        "32": 0,
+        ">=64": 0
+      },
+      "errors": 0
+    },
+    {
+      "op": "read",
+      "qd": 1,
+      "MBps": 252.62,
+      "ms": 25503,
+      "wall_s": 25.798,
+      "cpu": 12.4,
+      "disk_read_MiB": 6147.7,
+      "disk_write_MiB": 8.8,
+      "file_MiB": 6144,
+      "depth_pct": {
+        "1": 100,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        ">=64": 0
+      },
+      "errors": 0
+    }
+  ],
+  "file_buffered": [
+    {
+      "op": "write",
+      "qd": 1,
+      "MBps": 244.16,
+      "ms": 26386,
+      "wall_s": 26.745,
+      "cpu": 29.99,
+      "disk_read_MiB": 38.1,
+      "disk_write_MiB": 8213.8,
+      "file_MiB": 6144,
+      "depth_pct": {
+        "1": 100,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        ">=64": 0
+      },
+      "errors": 0
+    },
+    {
+      "op": "read",
+      "qd": 1,
+      "MBps": 294.08,
+      "ms": 21907,
+      "wall_s": 22.274,
+      "cpu": 23.95,
+      "disk_read_MiB": 6167.6,
+      "disk_write_MiB": 22.3,
+      "file_MiB": 6144,
+      "depth_pct": {
+        "1": 100,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0,
+        ">=64": 0
+      },
+      "errors": 0
+    }
+  ],
+  "buffered_write_including_process_and_fsync_MBps": 240.88,
+  "cleanup": true
+}
