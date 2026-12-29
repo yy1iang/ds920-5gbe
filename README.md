@@ -1,6 +1,6 @@
 # Adding a 5GbE NIC to a Synology DS920+
 
-**Installation report and maintenance guide** · 9–24 December 2026 · [Chinese edition](README.zh-CN.md)
+**Installation report and maintenance guide** · 9–24 December 2026 · [简体中文](README.zh-CN.md)
 
 The DS920+ negotiated **2.5 Gbit/s full duplex** with a Realtek RTL8126A in M.2 slot 1. Both the driver and the dedicated IPv4 address survived a full shutdown and power-up. The original Gigabit Ethernet port remained available for management.
 
